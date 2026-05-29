@@ -862,7 +862,12 @@ RFM СЕГМЕНТЫ:
         W = 17 * cm   # ширина контента
 
         # ── СТРАНИЦА 1: ОБЛОЖКА ──────────────────────────────────────
-        story.append(Spacer(1, 1.5*cm))
+        story.append(Spacer(1, 0.5*cm))
+        story.append(Paragraph("Specto", ParagraphStyle(
+            "specto_logo", fontName="Helvetica-Bold", fontSize=28,
+            textColor=colors.HexColor("#2563EB"), alignment=TA_CENTER, leading=34,
+        )))
+        story.append(Spacer(1, 0.8*cm))
 
         banner = Table(
             [[Paragraph("ОПЕРАЦИОННЫЙ АУДИТ<br/>АВТОСЕРВИСА", ST["cover_title"])]],
@@ -895,6 +900,13 @@ RFM СЕГМЕНТЫ:
         story.append(Spacer(1, 3*cm))
         story.append(HRFlowable(width=W, thickness=3, color=C_ACCENT, spaceAfter=10))
         story.append(Paragraph("Конфиденциальный управленческий документ", ST["conf"]))
+        story.append(Spacer(1, 0.3*cm))
+        story.append(HRFlowable(width=W, thickness=0.5,
+                                color=colors.HexColor("#94A3B8"), spaceAfter=6))
+        story.append(Paragraph("specto.ru  ·  @NickG13", ParagraphStyle(
+            "cover_footer", fontName="Helvetica", fontSize=10,
+            textColor=colors.HexColor("#94A3B8"), alignment=TA_CENTER, leading=14,
+        )))
         story.append(PageBreak())
 
         # ── СТРАНИЦА 2: HEALTH SCORE ─────────────────────────────────
@@ -1342,6 +1354,112 @@ RFM СЕГМЕНТЫ:
             ("VALIGN",     (0,0), (-1,-1), "MIDDLE"),
         ]))
         story.append(pot)
+
+        # ── СТРАНИЦА 9: ЧТО ДАЛЬШЕ? ──────────────────────────────────
+        story.append(PageBreak())
+
+        C_BRAND_BLUE  = colors.HexColor("#2563EB")
+        C_LIGHT_BG_PG = colors.HexColor("#EFF6FF")
+        C_SLATE_GRAY  = colors.HexColor("#94A3B8")
+
+        # Заголовок
+        story.append(Paragraph("Что дальше?", ParagraphStyle(
+            "next_h", fontName=FB, fontSize=22, textColor=C_ACCENT, leading=28,
+        )))
+        story.append(HRFlowable(width=W, thickness=3, color=C_BRAND_BLUE,
+                                spaceBefore=6, spaceAfter=14))
+
+        # Подзаголовок
+        story.append(Paragraph(
+            "Этот отчёт показывает где ваш сервис теряет деньги.<br/>"
+            "Specto помогает это исправить автоматически.",
+            ST["body"],
+        ))
+        story.append(Spacer(1, 0.7*cm))
+
+        # Стили для блоков фич
+        feat_icon_st = ParagraphStyle("feat_icon_st", fontName=F, fontSize=20,
+                                      alignment=TA_CENTER, leading=26)
+        feat_h_st    = ParagraphStyle("feat_h_st", fontName=FB, fontSize=11,
+                                      textColor=C_ACCENT, alignment=TA_CENTER, leading=15)
+        feat_t_st    = ParagraphStyle("feat_t_st", fontName=F, fontSize=9,
+                                      textColor=C_BLACK, alignment=TA_CENTER, leading=13)
+
+        feat1 = [
+            Paragraph("🤖", feat_icon_st), Spacer(1, 6),
+            Paragraph("Telegram-бот", feat_h_st), Spacer(1, 4),
+            Paragraph(
+                "Записывает клиентов 24/7 и автоматически<br/>"
+                "возвращает их через 3 месяца",
+                feat_t_st),
+        ]
+        feat2 = [
+            Paragraph("📊", feat_icon_st), Spacer(1, 6),
+            Paragraph("Ежемесячный отчёт", feat_h_st), Spacer(1, 4),
+            Paragraph(
+                "Каждый месяц новый анализ —<br/>"
+                "видите динамику и новые точки роста",
+                feat_t_st),
+        ]
+        feat3 = [
+            Paragraph("📈", feat_icon_st), Spacer(1, 6),
+            Paragraph("Рост выручки", feat_h_st), Spacer(1, 4),
+            Paragraph(
+                "Средний клиент Specto увеличивает<br/>"
+                "выручку на 15-20% за первые 3 месяца",
+                feat_t_st),
+        ]
+
+        feats_tbl = Table([[feat1, feat2, feat3]], colWidths=[W/3]*3)
+        feats_tbl.setStyle(TableStyle([
+            ("BACKGROUND",  (0,0), (-1,-1), C_LIGHT_BG_PG),
+            ("LINEABOVE",   (0,0), (-1,0),  3, C_BRAND_BLUE),
+            ("PADDING",     (0,0), (-1,-1), 12),
+            ("VALIGN",      (0,0), (-1,-1), "TOP"),
+        ]))
+        story.append(feats_tbl)
+        story.append(Spacer(1, 0.7*cm))
+
+        # Большой CTA-блок
+        cta_tbl = Table([
+            [Paragraph("Первый месяц — бесплатно", ParagraphStyle(
+                "cta_h", fontName=FB, fontSize=18, textColor=C_WHITE,
+                alignment=TA_CENTER, leading=24,
+            ))],
+            [Spacer(1, 8)],
+            [Paragraph(
+                "Подключите сервис сегодня и уже через 7 дней<br/>"
+                "получите следующий отчёт автоматически",
+                ParagraphStyle("cta_sub", fontName=F, fontSize=12, textColor=C_WHITE,
+                               alignment=TA_CENTER, leading=17),
+            )],
+        ], colWidths=[W])
+        cta_tbl.setStyle(TableStyle([
+            ("BACKGROUND",    (0,0), (-1,-1), C_ACCENT),
+            ("PADDING",       (0,0), (-1,-1), 20),
+            ("BOTTOMPADDING", (0,2), (-1,2),  16),
+        ]))
+        story.append(cta_tbl)
+
+        # Кнопка
+        btn_tbl = Table([[
+            Paragraph("Написать в Telegram → @NickG13", ParagraphStyle(
+                "btn_lbl", fontName=FB, fontSize=14, textColor=C_WHITE,
+                alignment=TA_CENTER, leading=18,
+            )),
+        ]], colWidths=[W])
+        btn_tbl.setStyle(TableStyle([
+            ("BACKGROUND", (0,0), (-1,-1), C_BRAND_BLUE),
+            ("PADDING",    (0,0), (-1,-1), 14),
+        ]))
+        story.append(btn_tbl)
+        story.append(Spacer(1, 0.5*cm))
+
+        # Футер страницы
+        story.append(Paragraph("Specto · specto.ru · @NickG13", ParagraphStyle(
+            "pg9_footer", fontSize=9, textColor=C_SLATE_GRAY,
+            alignment=TA_CENTER, leading=12,
+        )))
 
         doc.build(story)
         print(f"  ✓ Сохранён: {output_path}")
